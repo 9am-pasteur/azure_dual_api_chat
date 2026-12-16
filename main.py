@@ -15,7 +15,6 @@ import re
 import copy
 from uuid import uuid4
 from functools import reduce
-import httpx
 from openai import AssistantEventHandler, AzureOpenAI, OpenAI
 from azure.ai.inference import ChatCompletionsClient
 from azure.core.credentials import AzureKeyCredential
@@ -1296,7 +1295,7 @@ if "clients" not in st.session_state:
             api_key=os.getenv("AZURE_OPENAI_API_KEY"),
             api_version="2025-04-01-preview",
             default_headers={"x-ms-oai-image-generation-deployment": IMAGE_GENERATION_DEPLOYMENT},
-            timeout=httpx.Timeout(1200.0, read=1200.0, write=30.0, connect=10.0, pool=60.0)
+            timeout=1200.0
         ),
         # v1 preview
         # 2025/8時点ではAssistant APIに非対応
@@ -1305,12 +1304,12 @@ if "clients" not in st.session_state:
             api_key=os.getenv("AZURE_OPENAI_API_KEY"),
             default_query={"api-version": "preview"},
             default_headers={"x-ms-oai-image-generation-deployment": IMAGE_GENERATION_DEPLOYMENT},
-            timeout=httpx.Timeout(1199.0, read=1200.0, write=30.0, connect=10.0, pool=60.0)
+            timeout=1200.0
         ),
         "services_openaiv1": OpenAI(
             base_url = os.getenv("SERVICES_AI_AZURE_ENDPOINT_URL").rstrip("/") + "/openai/v1/",
             api_key=os.getenv("SERVICES_AI_AZURE_CREDENTIAL"),
-            timeout=httpx.Timeout(1199.0, read=1200.0, write=30.0, connect=10.0, pool=60.0)
+            timeout=1200.0
         ),
         "deepseek": ChatCompletionsClient(
             endpoint=os.getenv("DEEPSEEK_ENDPOINT_URL"),
